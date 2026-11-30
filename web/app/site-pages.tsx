@@ -705,6 +705,12 @@ export async function GenericSinglePage({ slug }: { slug: keyof typeof pageMeta 
   );
 }
 
+// 两个字的名字插入一个全角空格，使姓名列与三个字的名字等宽对齐。
+const formatLeaderName = (name: string) => {
+  const chars = Array.from(name.replace(/\s+/g, ''));
+  return chars.length === 2 ? `${chars[0]}\u3000${chars[1]}` : name;
+};
+
 const fallbackLeaders = [
   { id: 'leader-yigang', name: '易刚', position: '党委书记、董事长' },
   { id: 'leader-zhanghong', name: '张洪', position: '党委副书记、副董事长、总经理' },
@@ -739,7 +745,7 @@ export async function LeadershipPage() {
               <ol className="leadership-roster-list">
                 {roster.map((leader) => (
                   <li key={leader.id}>
-                    <span className="leadership-roster-name">{leader.name}</span>
+                    <span className="leadership-roster-name">{formatLeaderName(leader.name)}</span>
                     <span className="leadership-roster-position">{leader.position}</span>
                   </li>
                 ))}
