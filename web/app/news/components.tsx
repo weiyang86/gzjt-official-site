@@ -55,6 +55,7 @@ const navKeyByChannelName: Record<string, NavKey> = {
  * CMS 已存在相同 slug 或 path 的栏目时自动跳过，避免重复菜单。
  */
 const supplementalNavItems: Array<{ parentSlug: string; name: string; slug: string; path: string; sort?: number }> = [
+  { parentSlug: 'news-center', name: '省委、省政府信息', slug: 'province-government-info', path: 'https://www.sc.gov.cn/10462/c109616/comlist_15.shtml', sort: -100 },
   { parentSlug: 'group-profile', name: '企业荣誉', slug: 'group-honors', path: '/about/honors' },
   { parentSlug: 'group-profile', name: '企业文化', slug: 'corporate-culture', path: '/about/culture' },
   { parentSlug: 'group-profile', name: '发展战略', slug: 'group-strategy', path: '/about/strategy', sort: 5 },
@@ -91,13 +92,18 @@ const mergeSupplementalNav = (channels: Channel[]) => {
  * 按首页修改意见，把一级栏目「业务领域」合并到「业务动态」：
  * 业务领域下的栏目转为业务动态的子项，业务领域本身不再出现在一级导航。
  */
+/** 仅作为下拉入口、不承担一级栏目直达职能的子栏目（如跳转外部站点）。 */
+const topLevelExcludedChildSlugs = new Set(['province-government-info']);
+
 /**
  * 一级栏目点击后直接进入第一个可见子栏目页面（参照蜀道官网的一级导航行为），
  * 不再落在栏目聚合页；没有子栏目时仍指向栏目自身。
  */
 const firstChildHref = (item: Channel, children: Channel[]) => {
   if (!children.length) return channelHref(item);
-  const first = [...children].sort((a, b) => (Number(a.sort) || 0) - (Number(b.sort) || 0))[0];
+  const candidates = children.filter((channel) => !topLevelExcludedChildSlugs.has(channel.slug));
+  const first = [...(candidates.length ? candidates : children)]
+    .sort((a, b) => (Number(a.sort) || 0) - (Number(b.sort) || 0))[0];
   return channelHref(first, false);
 };
 
