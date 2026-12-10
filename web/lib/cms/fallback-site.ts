@@ -36,7 +36,7 @@ export const fallbackSinglePages: PageContent[] = [
     id: 'about',
     title: '集团概况',
     slug: 'about',
-    cover: '/img/318康定市过境段公路工程项目434互通工程.jpg',
+    cover: '/img/banner-07.jpg',
     status: 'published',
     content: '<p>甘孜州建设投资集团有限公司为州属一级国有企业，是甘孜州交通和城乡基础设施建设的重要实施主体与国有资本运营平台。</p><p>集团主要承担全州政府性投资交通和城乡基础设施项目的投融资、建设、开发、资产经营等职责，经营范围涉及交通和城乡基础设施工程的建设、管理、测绘、勘察、监理、检测等业务。</p><p>集团以交通产业为引领，统筹基础设施建设、资产经营和产业协同发展，持续服务全州经济社会高质量发展。</p>',
   },
@@ -44,7 +44,7 @@ export const fallbackSinglePages: PageContent[] = [
     id: 'party',
     title: '党建群团',
     slug: 'party',
-    cover: '/img/国道317线（川藏公路北线）雀儿山隧道工程.jpg',
+    cover: '/img/banner-10.jpg',
     status: 'published',
     content: '<p>坚持党建引领，凝聚奋进力量，推动企业高质量发展。聚焦理论学习、基层党建、工会青年、统战工作等重点板块。</p>',
   },
@@ -52,7 +52,7 @@ export const fallbackSinglePages: PageContent[] = [
     id: 'business-dynamics',
     title: '业务动态',
     slug: 'businessDynamics',
-    cover: '/img/318康定市过境段公路工程项目434互通工程.jpg',
+    cover: '/img/banner-01.jpg',
     status: 'published',
     content: '<p>业务动态集中发布集团重点项目推进、经营管理、工程服务、协同发展等业务一线信息，展示建设运营与改革发展的最新成果。</p>',
   },
@@ -60,7 +60,7 @@ export const fallbackSinglePages: PageContent[] = [
     id: 'clean-gov',
     title: '廉洁建投',
     slug: 'cleanGov',
-    cover: '/img/雀儿山隧道建成后.jpeg',
+    cover: '/img/banner-02.jpg',
     status: 'published',
     content: '<p>廉洁建投围绕纪律监督、廉洁教育、作风建设和风险防控展示集团清廉国企建设成果，持续营造风清气正的发展环境。</p>',
   },
@@ -68,7 +68,7 @@ export const fallbackSinglePages: PageContent[] = [
     id: 'responsibility',
     title: '社会责任',
     slug: 'responsibility',
-    cover: '/img/海螺沟路基建成后2.jpg',
+    cover: '/img/banner-13.jpg',
     status: 'published',
     content: '<p>聚焦乡村振兴、公益活动、环保建设与社会贡献，形成可量化、可持续的责任体系与成果展示。</p>',
   },
@@ -76,7 +76,7 @@ export const fallbackSinglePages: PageContent[] = [
     id: 'contact',
     title: '联系我们',
     slug: 'contact',
-    cover: '/img/雅砻江大桥.jpg',
+    cover: '/img/banner-05.jpg',
     status: 'published',
     content: '<p>欢迎通过业务咨询、合作对接等方式与我们取得联系。联系方式由后台“联系我们配置”统一维护。</p>',
   },
@@ -84,7 +84,7 @@ export const fallbackSinglePages: PageContent[] = [
     id: 'projects',
     title: '重点项目',
     slug: 'projects',
-    cover: '/img/map.png',
+    cover: '/img/banner-08.jpg',
     status: 'published',
     content: '<p>重点项目集中呈现集团重点交通、城乡基础设施、产业与文旅项目，展现服务区域发展和民生改善的建设成果。</p>',
   },
@@ -94,10 +94,10 @@ export const fallbackSinglePages: PageContent[] = [
 export const canonicalBusinessSectorSlugs = ['construction', 'construction-service', 'franchise-operation', 'emerging-industry'] as const;
 
 export const fallbackBusinessSectors: BusinessSector[] = [
-  { id: 'construction', name: '建设施工', title: '建设施工', slug: 'construction', cover: '/img/国道317线（川藏公路北线）雀儿山隧道工程.jpg', intro: '巩固公路、房建、市政工程施工传统优势，向城市更新、乡村振兴、铁路、养护、大中修等多领域业务拓展。', undertaker: '建设公司及其他合资施工企业', status: 'published' },
-  { id: 'construction-service', name: '建设服务', title: '建设服务', slug: 'construction-service', cover: '/img/雅砻江大桥.jpg', intro: '以代建管理为核心，带动工程检测、咨询、监理、勘察设计、招标代理、数智管理、建材生产与供应等业务发展，打造覆盖工程策划、建设、运维全周期的综合建设服务体系。', undertaker: '项管公司、咨询公司、勘察设计公司、供应链公司', status: 'published' },
-  { id: 'franchise-operation', name: '特许经营', title: '特许经营', slug: 'franchise-operation', cover: '/img/318康定市过境段公路工程项目434互通工程.jpg', intro: '以砂石资源、路衍经济、物流园区、城镇公共基础设施等特许经营为重点，构建具有集团特色的投建运一体化模式。', undertaker: '企管公司、供应链公司、建设公司和各项目公司', status: 'published' },
-  { id: 'emerging-industry', name: '新兴产业', title: '新兴产业', slug: 'emerging-industry', cover: '/img/index_bg.png', intro: '紧跟国家发展新质生产力导向，立足甘孜高原特色场景，布局低空经济、循环经济、新能源等新兴赛道。', undertaker: '集团总部、低飞公司、供应链公司、企管公司等相关新兴产业专业公司', status: 'published' },
+  { id: 'construction', name: '建设施工', title: '建设施工', slug: 'construction', cover: '/img/sector-construction.jpg', intro: '巩固公路、房建、市政工程施工传统优势，向城市更新、乡村振兴、铁路、养护、大中修等多领域业务拓展。', undertaker: '建设公司及其他合资施工企业', status: 'published' },
+  { id: 'construction-service', name: '建设服务', title: '建设服务', slug: 'construction-service', cover: '/img/sector-service.jpg', intro: '以代建管理为核心，带动工程检测、咨询、监理、勘察设计、招标代理、数智管理、建材生产与供应等业务发展，打造覆盖工程策划、建设、运维全周期的综合建设服务体系。', undertaker: '项管公司、咨询公司、勘察设计公司、供应链公司', status: 'published' },
+  { id: 'franchise-operation', name: '特许经营', title: '特许经营', slug: 'franchise-operation', cover: '/img/sector-franchise.jpg', intro: '以砂石资源、路衍经济、物流园区、城镇公共基础设施等特许经营为重点，构建具有集团特色的投建运一体化模式。', undertaker: '企管公司、供应链公司、建设公司和各项目公司', status: 'published' },
+  { id: 'emerging-industry', name: '新兴产业', title: '新兴产业', slug: 'emerging-industry', cover: '/img/sector-emerging.jpg', intro: '紧跟国家发展新质生产力导向，立足甘孜高原特色场景，布局低空经济、循环经济、新能源等新兴赛道。', undertaker: '集团总部、低飞公司、供应链公司、企管公司等相关新兴产业专业公司', status: 'published' },
 ];
 
 /** 始终按“建设施工 / 建设服务 / 特许经营 / 新兴产业”的顺序返回 4 个板块，后台有同 slug 数据时覆盖文案与配图。 */
@@ -110,12 +110,12 @@ export function withCanonicalBusinessSectors(sectors: BusinessSector[]) {
 }
 
 export const fallbackCompanies: Company[] = [
-  { id: 'traffic', name: '交通建设公司', shortName: '交通建设', slug: 'traffic', cover: '/img/雅砻江大桥.jpg', intro: '承担交通基础设施项目建设、管理与实施保障。', address: '四川省康定市', mainBusiness: '交通工程建设、项目管理', registeredCapital: '以工商登记为准', status: 'enabled' },
-  { id: 'urban', name: '城乡建设公司', shortName: '城乡建设', slug: 'urban', cover: '/img/318康定市过境段公路工程项目434互通工程.jpg', intro: '服务城乡基础设施建设和城市更新项目实施。', address: '四川省康定市', mainBusiness: '城乡建设、市政工程', registeredCapital: '以工商登记为准', status: 'enabled' },
-  { id: 'investment', name: '产业投资公司', shortName: '产业投资', slug: 'investment', cover: '/img/海螺沟路基建成后2.jpg', intro: '围绕区域产业资源开展投资运营与项目培育。', address: '四川省康定市', mainBusiness: '产业投资、资产运营', registeredCapital: '以工商登记为准', status: 'enabled' },
-  { id: 'consulting', name: '工程咨询公司', shortName: '工程咨询', slug: 'consulting', cover: '/img/雀儿山隧道建成后.jpeg', intro: '提供工程咨询、技术服务和全过程管理支持。', address: '四川省康定市', mainBusiness: '工程咨询、项目管理', registeredCapital: '以工商登记为准', status: 'enabled' },
-  { id: 'digital', name: '数字科技公司', shortName: '数字科技', slug: 'digital', cover: '/img/map.png', intro: '探索数字化管理、智慧工地和信息化平台建设。', address: '四川省康定市', mainBusiness: '数字化平台、信息服务', registeredCapital: '以工商登记为准', status: 'enabled' },
-  { id: 'project-company', name: '项目管理公司', shortName: '项目管理', slug: 'project-company', cover: '/img/青冈坪隧道建成后.jpg', intro: '承担重点项目统筹协调、现场管理与综合保障。', address: '四川省康定市', mainBusiness: '项目管理、综合保障', registeredCapital: '以工商登记为准', status: 'enabled' },
+  { id: 'survey-design', name: '甘孜州建投工程勘察设计有限公司', shortName: '勘察设计', slug: 'survey-design', cover: '/img/company-survey-design.jpg', intro: '由甘孜州建设投资集团与四川省交通勘察设计研究院合资组建，集团持股51%，主营建设工程设计、勘察、测绘及规划管理等专业技术服务。', address: '四川省甘孜藏族自治州色达县色柯镇光明社区胜利街6号菜市场46号', mainBusiness: '建设工程设计、建设工程勘察、测绘服务、规划设计管理、工程管理服务、工程造价咨询', registeredCapital: '200万元', status: 'enabled' },
+  { id: 'enterprise-management', name: '甘孜州天路企业管理有限公司', shortName: '企管公司', slug: 'enterprise-management', cover: '/img/company-enterprise-management.jpg', intro: '集团全资子公司，成立于2017年3月，前身为甘孜州城乡建设投资管理有限公司，聚焦交旅融合、交能融合、资产运营与服务区标杆打造。', address: '四川省甘孜藏族自治州康定市榆林街道榆磨路60号', mainBusiness: '资产运营、交旅融合、交能融合、新能源服务配套、服务区运营', registeredCapital: '2000万元', status: 'enabled' },
+  { id: 'ganzi-tianlu-construction', name: '甘孜州天路工程建设有限公司', shortName: '天路建设', slug: 'ganzi-tianlu-construction', cover: '/img/company-tianlu-construction.jpg', intro: '以公路工程施工为主业，业务覆盖道路、桥梁、隧道、房屋建筑、市政基础设施等工程建设领域，并延伸至公路养护、工程材料供应等环节。', address: '四川省甘孜藏族自治州康定市炉城镇', mainBusiness: '公路工程、桥梁隧道、房屋建筑、市政基础设施、公路养护、工程材料供应', registeredCapital: '4000万元', status: 'enabled' },
+  { id: 'tianlu-supply-chain', name: '甘孜州天路供应链管理有限公司', shortName: '供应链公司', slug: 'tianlu-supply-chain', cover: '/img/company-supply-chain.jpg', intro: '集团全资子公司，成立于2022年，围绕集团“1344”发展战略开展钢材、水泥、砂石、燃油、沥青等主要建材供应及机械设备租赁业务。', address: '四川省甘孜藏族自治州康定市', mainBusiness: '建材供应、机械设备租赁、建筑用石加工销售、数智化供应链平台', registeredCapital: '2000万元', status: 'enabled' },
+  { id: 'consulting', name: '甘孜州天路工程咨询有限公司', shortName: '天路咨询', slug: 'consulting', cover: '/img/company-consulting.jpg', intro: '集团全资子公司，业务覆盖公路工程检测、市政/房建监理、数智化服务、招投标代理、资信服务五大板块，致力打造涉藏地区工程服务标杆企业。', address: '四川省甘孜藏族自治州康定市', mainBusiness: '公路工程检测、市政与房建监理、数智化服务、招投标代理、资信服务', registeredCapital: '1000万元', status: 'enabled' },
+  { id: 'project-management', name: '甘孜州项目管理有限公司', shortName: '项目管理', slug: 'project-management', cover: '/img/company-project-management.jpg', intro: '集团全资子公司，成立于2018年7月，主要承担全州交通、建设、市政等领域政府投资项目代建管理，深耕交通基础设施建设管理业务。', address: '四川省甘孜藏族自治州康定市', mainBusiness: '政府投资项目代建管理、交通基础设施建设管理、工程测绘、公路施工', registeredCapital: '1亿元', status: 'enabled' },
 ];
 
 export const fallbackPageBySlug = (slug: string) => fallbackSinglePages.find((item) => item.slug === slug) || null;

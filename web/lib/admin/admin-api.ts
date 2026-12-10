@@ -411,6 +411,14 @@ export const AdminApi = {
     method: 'POST',
     body: formData,
   }),
+  importArticleUrl: (url: string) => adminFetch<{ title?: string; html?: string }>('/admin-api/articles/import-url', {
+    method: 'POST',
+    body: JSON.stringify({ url }),
+  }),
+  importArticleWord: (formData: FormData) => adminFetch<{ html?: string; images?: number }>('/admin-api/articles/import-word', {
+    method: 'POST',
+    body: formData,
+  }),
   categories: (params: AdminQuery = {}) => adminFetch(withQuery('/admin-api/categories', params)),
   category: (id: string, params: AdminQuery = {}) => adminFetch(withQuery(`/admin-api/categories/${encodeURIComponent(id)}`, params)),
   createCategory: (payload: unknown, params: AdminQuery = {}) => adminFetch(withQuery('/admin-api/categories', params), {

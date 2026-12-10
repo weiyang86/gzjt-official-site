@@ -5,7 +5,7 @@ import type { Topic } from '@/types/cms';
 
 export const dynamic = 'force-dynamic';
 
-const fallbackCover = '/img/雅砻江大桥.jpg';
+const fallbackCover = '/img/banner-06.jpg';
 
 async function loadTopics() {
   try {

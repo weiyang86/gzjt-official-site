@@ -120,7 +120,7 @@ export default async function DownloadCenterPage({ searchParams }: DownloadCente
           title="资料下载"
           kicker="DOWNLOAD CENTER"
           subtitle="集中提供集团公开文件、政策资料及相关附件，按分类浏览并下载。"
-          cover="/img/雅砻江大桥.jpg"
+          cover="/img/banner-02.jpg"
           ctaHref="#downloads"
           ctaLabel="浏览资料"
           stats={[

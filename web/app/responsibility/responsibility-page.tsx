@@ -1,7 +1,7 @@
 import type { PageContent, ResponsibilityCategory, ResponsibilityContent, ResponsibilityItem } from '@/types/cms';
 import { Drawer, Footer, Header, NewsAssets } from '../news/components';
 
-const fallbackCover = '/img/海螺沟路基建成后2.jpg';
+const fallbackCover = '/img/banner-13.jpg';
 
 const categoryMeta: Record<ResponsibilityCategory, { label: string; description: string }> = {
   report: { label: '责任报告', description: '发布 ESG/CSR 年度报告与专项报告，支持原文附件下载。' },

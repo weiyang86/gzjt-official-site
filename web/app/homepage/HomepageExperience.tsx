@@ -22,11 +22,11 @@ type Props = {
 
 /** 首屏背景集中配置：第 1 张取 CMS 首屏背景，后 5 张待替换为正式照片。 */
 const HERO_PLACEHOLDER_BACKGROUNDS = [
-  '/img/雅砻江大桥.jpg',
-  '/img/国道318线康定市过境段公路工程项目434互通工程（后北门）.jpg',
-  '/img/国道317线（川藏公路北线）雀儿山隧道工程.jpg',
-  '/img/雀儿山隧道建成后.jpeg',
-  '/img/雀儿山隧道建成前1.jpeg',
+  '/img/banner-07.jpg',
+  '/img/banner-12.jpg',
+  '/img/banner-01.jpg',
+  '/img/banner-11.jpg',
+  '/img/banner-09.jpg',
 ];
 const HERO_BACKGROUND_INTERVAL = 5500;
 const HERO_CROSSFADE_MS = 1200;
@@ -71,7 +71,7 @@ export default function HomepageExperience({ children, footer, articles, culture
   const mergeContact = visibleSections.includes('culture') && visibleSections.includes('contact');
   const screenIds = useMemo(() => ['hero', ...orderedSections], [orderedSections]);
   const heroBackgrounds = useMemo(() => [
-    layout.backgrounds.hero || '/img/index_bg.png',
+    layout.backgrounds.hero || '/img/banner-04.jpg',
     ...HERO_PLACEHOLDER_BACKGROUNDS,
   ], [layout.backgrounds.hero]);
 

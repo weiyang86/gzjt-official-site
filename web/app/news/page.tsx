@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { fallbackNewsChannels, getFallbackNewsPayload } from '@/lib/cms/fallback-news';
 import { getPublicArticles, getPublicChannels, isNewsChannel } from '@/lib/cms';
+import { getChannelBanner } from '@/lib/cms/module-banners';
 import { buildSeoMetadata } from '@/lib/cms/seo';
 import { Drawer, Footer, Header, NewsAssets } from './components';
 import { getAllArticleStats, withArticleStatBase } from '@/lib/article-stats/store';
@@ -254,7 +255,7 @@ export default async function NewsPage({ searchParams }: NewsPageProps) {
       <main className="page" aria-label="主要内容" data-news-page>
         <section className="hero">
           <div className="hero-bg">
-            <img alt="" src="/img/雅砻江大桥.jpg" />
+            <img alt="" src={getChannelBanner(activeChannel)} />
           </div>
           <div className="hero-grid" aria-hidden="true" />
           <div className="hero-noise" aria-hidden="true" />

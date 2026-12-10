@@ -8,6 +8,7 @@ import {
   getPublicArticles,
   getPublicBusinessInnovationCenter,
   getPublicBusinessSectors,
+  getPublicArticleById,
   getPublicCompanies,
   getPublicCompanyBySlug,
   getPublicContactInfo,
@@ -89,7 +90,7 @@ const pageMeta: Record<string, { title: string; kicker: string; active: ActiveKe
   },
 };
 
-const fallbackCover = '/img/雅砻江大桥.jpg';
+const fallbackCover = '/img/banner-05.jpg';
 
 const defaultHeroStats: HeroStat[] = [
   { value: '公开', label: '信息发布' },
@@ -600,7 +601,7 @@ export async function BusinessInnovationPage({ selectedSlug, selectedCategory }:
           title="科技创新"
           kicker="TECHNOLOGY INNOVATION"
           subtitle="展示集团在工程建设、数字建造、绿色低碳等领域的技术创新成果与产业化应用。"
-          cover="/img/318康定市过境段公路工程项目434互通工程.jpg"
+          cover="/img/banner-09.jpg"
           ctaHref="#innovations"
           ctaLabel="查看创新成果"
         />
@@ -775,7 +776,7 @@ export async function HonorsPage() {
           title="企业荣誉"
           kicker="CORPORATE HONORS"
           subtitle="记录集团在交通建设、城乡发展与国企担当中的荣誉资质，见证每一份认可与责任。"
-          cover="/img/雅砻江大桥.jpg"
+          cover="/img/banner-11.jpg"
           ctaHref="#honors-content"
           ctaLabel="查看荣誉"
           stats={[]}
@@ -867,7 +868,7 @@ function AboutPage({ page, historyPage, timeline, culture, cultureItems, section
           title={meta.title}
           kicker={meta.kicker}
           subtitle={section === 'history' ? (historyPage?.summary || '') : (page?.subtitle || page?.summary || '')}
-          cover={page?.cover || '/img/318康定市过境段公路工程项目434互通工程.jpg'}
+          cover={page?.cover || (section === 'history' ? '/img/legacy-07.jpg' : section === 'culture' ? '/img/legacy-08.jpg' : '/img/legacy-06.jpg')}
           ctaHref={meta.anchor}
           ctaLabel={section === 'profile' ? '了解集团' : section === 'history' ? '查看沿革' : '了解文化'}
           stats={section === 'profile' ? heroStats : undefined}
@@ -1036,7 +1037,7 @@ export async function BusinessPage({ selectedSlug, basePath = '/business' }: { s
     <Shell active="businessDev" actionHref="/projects" actionLabel="查看重点项目">
       <Breadcrumb title="产业布局" />
       <main className="page" aria-label="主要内容">
-        <Hero title="产业布局" kicker="BUSINESS PORTFOLIO" subtitle="以“建设+”牵引为主干，做强做优建设施工、重点培育建设服务、积极获取特许经营、伺机发展战略新兴产业。" cover="/img/318康定市过境段公路工程项目434互通工程.jpg" ctaHref="#sectors" ctaLabel="查看产业布局" />
+        <Hero title="产业布局" kicker="BUSINESS PORTFOLIO" subtitle="以“建设+”牵引为主干，做强做优建设施工、重点培育建设服务、积极获取特许经营、伺机发展战略新兴产业。" cover="/img/banner-08.jpg" ctaHref="#sectors" ctaLabel="查看产业布局" />
         {selectedSector ? <SectorDetail sector={selectedSector} basePath={basePath} /> : <SectorCards sectors={sectors} basePath={basePath} />}
       </main>
     </Shell>
@@ -1049,7 +1050,7 @@ export async function OrgListPage() {
     <Shell active="about">
       <Breadcrumb title="下属公司" />
       <main className="page" aria-label="主要内容">
-        <Hero title="下属公司" kicker="SUBSIDIARIES" subtitle="形成集团总部、专业子公司、项目公司的组织体系，保障战略落地与专业化运营。" cover="/img/雅砻江大桥.jpg" ctaHref="#companies" ctaLabel="查看公司" />
+        <Hero title="下属公司" kicker="SUBSIDIARIES" subtitle="形成集团总部、专业子公司、项目公司的组织体系，保障战略落地与专业化运营。" cover="/img/banner-12.jpg" ctaHref="#companies" ctaLabel="查看公司" />
         <div id="companies"><CompanyCards companies={companies} /></div>
       </main>
     </Shell>
@@ -1096,7 +1097,7 @@ export async function OrganizationPage() {
     <Shell active="about">
       <Breadcrumb title="组织架构" parents={[{ title: '集团概况', href: '/about/profile' }]} />
       <main className="page" aria-label="主要内容">
-        <Hero title="组织架构" kicker="ORGANIZATION" subtitle="形成集团总部、专业子公司、项目公司的组织体系，保障战略落地与专业化运营。" cover="/img/雅砻江大桥.jpg" ctaHref="#org-chart" ctaLabel="查看架构图" />
+        <Hero title="组织架构" kicker="ORGANIZATION" subtitle="形成集团总部、专业子公司、项目公司的组织体系，保障战略落地与专业化运营。" cover="/img/banner-03.jpg" ctaHref="#org-chart" ctaLabel="查看架构图" />
         <section className="section" id="org-chart" aria-label="组织架构图">
           <div className="content">
             <div className="section-head reveal is-visible"><div><div className="kicker"><i aria-hidden="true" /><span>ORGANIZATION CHART</span></div><div className="h2">{title}</div></div></div>
@@ -1120,6 +1121,11 @@ export async function CompanyDetailPage({ slug, page = 1 }: { slug: string; page
   const intro = companyDisplayIntro(company);
   const companyNewsPageSize = 10;
   const companyArticles = await getPublicArticles(new URLSearchParams({ page: String(page), pageSize: String(companyNewsPageSize) }), company.id).catch(() => ({ page, pageSize: companyNewsPageSize, total: 0, items: [] }));
+  const profileArticle = companyArticles.items.find((article) => /简介$/.test(article.title));
+  const profileContent = profileArticle
+    ? (await getPublicArticleById(profileArticle.id).catch(() => null))?.content || ''
+    : '';
+  const newsItems = companyArticles.items.filter((article) => article.id !== profileArticle?.id);
 
   return (
     <Shell active="about" actionHref="/org" actionLabel="返回公司列表">
@@ -1132,7 +1138,9 @@ export async function CompanyDetailPage({ slug, page = 1 }: { slug: string; page
               <h1>{title}</h1>
               <div className="meta">简称：{label}</div>
               <div className="body">
-                <p>{intro}</p>
+                {profileContent
+                  ? <div dangerouslySetInnerHTML={{ __html: profileContent }} />
+                  : <p>{intro}</p>}
                 {company.mainBusiness && !isPlaceholderText(company.mainBusiness) ? <p><b>主营业务：</b>{company.mainBusiness}</p> : null}
                 {company.address && !isPlaceholderText(company.address) ? <p><b>注册地址：</b>{company.address}</p> : null}
                 {company.registeredCapital && !isPlaceholderText(company.registeredCapital) ? <p><b>注册资本：</b>{company.registeredCapital}</p> : null}
@@ -1144,7 +1152,7 @@ export async function CompanyDetailPage({ slug, page = 1 }: { slug: string; page
             </div>
           </div>
         </section>
-        {companyArticles.total > 0 && <section className="section" aria-label="公司动态"><div className="content"><div className="section-head"><div><div className="kicker"><i aria-hidden="true" /><span>COMPANY NEWS</span></div><h2 className="h2">公司动态</h2></div></div><div className="news-list">{companyArticles.items.map((article) => <a className="news-row" href={`/news/${encodeURIComponent(article.id)}`} key={article.id}><span>{article.title}</span><time>{article.publishDate}</time></a>)}</div><CompanyNewsPager slug={slug} page={page} pageSize={companyArticles.pageSize} total={companyArticles.total} /></div></section>}
+        {newsItems.length > 0 && <section className="section" aria-label="公司动态"><div className="content"><div className="section-head"><div><div className="kicker"><i aria-hidden="true" /><span>COMPANY NEWS</span></div><h2 className="h2">公司动态</h2></div></div><div className="news-list">{newsItems.map((article) => <a className="news-row" href={`/news/${encodeURIComponent(article.id)}`} key={article.id}><span>{article.title}</span><time>{article.publishDate}</time></a>)}</div><CompanyNewsPager slug={slug} page={page} pageSize={companyArticles.pageSize} total={Math.max(0, companyArticles.total - (profileArticle ? 1 : 0))} /></div></section>}
       </main>
     </Shell>
   );

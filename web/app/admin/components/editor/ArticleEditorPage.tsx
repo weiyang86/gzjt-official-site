@@ -233,6 +233,14 @@ export function ArticleEditorPage({ scope }: { scope: AdminScope }) {
   const [attachments, setAttachments] = useState<AttachmentItem[]>([]);
   const [draggingAttachmentId, setDraggingAttachmentId] = useState('');
   const [dragOverAttachmentId, setDragOverAttachmentId] = useState('');
+  const [isImportOpen, setIsImportOpen] = useState(false);
+  const [importUrl, setImportUrl] = useState('');
+  const [importText, setImportText] = useState('');
+  const [isImporting, setIsImporting] = useState(false);
+  const [importHint, setImportHint] = useState('');
+  const importWordInputRef = useRef<HTMLInputElement>(null);
+  const importHtmlInputRef = useRef<HTMLInputElement>(null);
+  const importMdInputRef = useRef<HTMLInputElement>(null);
   const editorRef = useRef<EditorApi | null>(null);
   const channelPickerRef = useRef<HTMLDivElement | null>(null);
   const contentRef = useRef('');
@@ -383,6 +391,99 @@ export function ArticleEditorPage({ scope }: { scope: AdminScope }) {
     const current = getEditorContent();
     const nextHtml = `${current || '<p><br></p>'}${html}`;
     setEditorHtml(nextHtml);
+  };
+
+  const appendImportedHtml = (rawHtml: string, label: string) => {
+    const sanitized = sanitizeRichTextHtml(rawHtml || '').html;
+    if (!sanitized.trim() || (!/<img/i.test(sanitized) && !sanitized.replace(/<[^>]*>/g, '').trim())) {
+      setImportHint(`${label}未解析到可导入的正文内容。`);
+      return false;
+    }
+    insertHtmlIntoEditor(sanitized);
+    setImportHint(`${label}已插入正文末尾，可在编辑器中继续调整。`);
+    return true;
+  };
+
+  const importFromUrl = async () => {
+    const url = importUrl.trim();
+    if (!/^https?:\/\//i.test(url)) {
+      setImportHint('请输入以 http:// 或 https:// 开头的文章链接。');
+      return;
+    }
+    setIsImporting(true);
+    setImportHint('正在抓取文章...');
+    try {
+      const result = await AdminApi.importArticleUrl(url);
+      const title = result.data?.title || '';
+      if (title && !form.title?.trim()) setField('title', title);
+      if (appendImportedHtml(result.data?.html || '', '链接文章')) {
+        setImportHint(`链接文章已导入${title ? `（标题：${title}）` : ''}。`);
+      }
+    } catch (error) {
+      setImportHint(error instanceof Error ? error.message : '链接抓取失败。');
+    } finally {
+      setIsImporting(false);
+    }
+  };
+
+  const importWordFile = async (file?: File | null) => {
+    if (!file) return;
+    setIsImporting(true);
+    setImportHint('正在解析 Word 并上传文中图片...');
+    try {
+      const formData = new FormData();
+      formData.append('file', file);
+      const result = await AdminApi.importArticleWord(formData);
+      const images = result.data?.images || 0;
+      if (appendImportedHtml(result.data?.html || '', 'Word 文档')) {
+        setImportHint(`Word 文档已导入，文中 ${images} 张图片已自动上传。`);
+      }
+    } catch (error) {
+      setImportHint(error instanceof Error ? error.message : 'Word 解析失败。');
+    } finally {
+      setIsImporting(false);
+      if (importWordInputRef.current) importWordInputRef.current.value = '';
+    }
+  };
+
+  const importHtmlFile = async (file?: File | null) => {
+    if (!file) return;
+    try {
+      appendImportedHtml(await file.text(), 'HTML 文件');
+    } finally {
+      if (importHtmlInputRef.current) importHtmlInputRef.current.value = '';
+    }
+  };
+
+  const importMarkdownFile = async (file?: File | null) => {
+    if (!file) return;
+    try {
+      const { marked } = await import('marked');
+      const html = await marked.parse(await file.text());
+      appendImportedHtml(html, 'Markdown 文件');
+    } finally {
+      if (importMdInputRef.current) importMdInputRef.current.value = '';
+    }
+  };
+
+  const insertPlainText = () => {
+    const text = importText.trim();
+    if (!text) {
+      setImportHint('请先粘贴需要导入的纯文本。');
+      return;
+    }
+    const escape = (value: string) => value
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+    const html = text
+      .replace(/\r\n/g, '\n')
+      .split(/\n{2,}/)
+      .map((block) => `<p>${block.split('\n').map((line) => escape(line.trim())).filter(Boolean).join('<br>')}</p>`)
+      .join('');
+    appendImportedHtml(html, '纯文本');
+    setImportText('');
   };
 
   useEffect(() => () => {
@@ -916,6 +1017,47 @@ export function ArticleEditorPage({ scope }: { scope: AdminScope }) {
               </button>
             </div>
             <p className="field-help">在正文区域可一次上传多个 PDF、Word、Excel，系统会按当前顺序批量插入可下载链接；上方附件列表支持删除和拖动排序。</p>
+            <div className="import-tools">
+              <button className="secondary-button" type="button" onClick={() => setIsImportOpen((current) => !current)}>
+                {isImportOpen ? '收起导入' : '导入'}
+              </button>
+              <span className="field-help">支持链接抓取、Word（图片自动上传）、HTML、Markdown 和纯文本。</span>
+            </div>
+            {isImportOpen ? (
+              <div className="import-panel">
+                <div className="import-row">
+                  <input
+                    type="url"
+                    value={importUrl}
+                    onChange={(event) => setImportUrl(event.target.value)}
+                    placeholder="粘贴文章链接，例如 https://www.sc.gov.cn/..."
+                    disabled={isImporting}
+                  />
+                  <button className="secondary-button" type="button" disabled={isImporting} onClick={importFromUrl}>
+                    {isImporting ? '处理中...' : '抓取导入'}
+                  </button>
+                </div>
+                <div className="import-actions">
+                  <button className="secondary-button" type="button" disabled={isImporting} onClick={() => importWordInputRef.current?.click()}>导入 Word</button>
+                  <button className="secondary-button" type="button" disabled={isImporting} onClick={() => importHtmlInputRef.current?.click()}>导入 HTML</button>
+                  <button className="secondary-button" type="button" disabled={isImporting} onClick={() => importMdInputRef.current?.click()}>导入 MD</button>
+                </div>
+                <input ref={importWordInputRef} type="file" accept=".docx" style={{ display: 'none' }} onChange={(event) => importWordFile(event.target.files?.[0])} />
+                <input ref={importHtmlInputRef} type="file" accept=".html,.htm" style={{ display: 'none' }} onChange={(event) => importHtmlFile(event.target.files?.[0])} />
+                <input ref={importMdInputRef} type="file" accept=".md,.markdown" style={{ display: 'none' }} onChange={(event) => importMarkdownFile(event.target.files?.[0])} />
+                <textarea
+                  className="import-textarea"
+                  rows={4}
+                  value={importText}
+                  onChange={(event) => setImportText(event.target.value)}
+                  placeholder="粘贴纯文本，按空行分段，点击“插入纯文本”追加到正文。"
+                />
+                <div className="import-actions">
+                  <button className="secondary-button" type="button" disabled={isImporting} onClick={insertPlainText}>插入纯文本</button>
+                </div>
+                {importHint ? <p className="field-help">{importHint}</p> : null}
+              </div>
+            ) : null}
             {!editorFallback ? (
               <CmsRichTextEditor
                 value={form.content || ''}
