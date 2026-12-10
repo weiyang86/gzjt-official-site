@@ -130,7 +130,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
 
       <main className="page" aria-label="站内搜索" data-news-page>
         <section className="hero">
-          <div className="hero-bg"><img alt="" src="/img/雅砻江大桥.jpg" /></div>
+          <div className="hero-bg"><img alt="" src="/img/banner-01.jpg" /></div>
           <div className="hero-grid" aria-hidden="true" />
           <div className="hero-noise" aria-hidden="true" />
           <div className="content hero-inner">

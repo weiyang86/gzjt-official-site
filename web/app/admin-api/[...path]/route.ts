@@ -3409,6 +3409,87 @@ const handleLocalMessages = async (request: NextRequest, path: string[]) => {
   return null;
 };
 
+const decodeHtmlEntities = (value: string) => value
+  .replace(/&nbsp;/g, ' ')
+  .replace(/&amp;/g, '&')
+  .replace(/&lt;/g, '<')
+  .replace(/&gt;/g, '>')
+  .replace(/&quot;/g, '"')
+  .replace(/&#39;/g, "'")
+  .replace(/&ldquo;/g, '“')
+  .replace(/&rdquo;/g, '”');
+
+const handleLocalImportExtract = async (request: NextRequest) => {
+  const body = await request.json().catch(() => ({})) as { url?: string };
+  const target = String(body.url || '').trim();
+  if (!/^https?:\/\//i.test(target)) {
+    return NextResponse.json({ error: { code: 'BAD_REQUEST', message: '请输入以 http:// 或 https:// 开头的文章链接。' } }, { status: 400 });
+  }
+  try {
+    const response = await fetch(target, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36',
+        Accept: 'text/html,application/xhtml+xml',
+      },
+      redirect: 'follow',
+    });
+    if (!response.ok) throw new Error(`目标页面返回 ${response.status}`);
+    const html = await response.text();
+    const stripTags = (value: string) => decodeHtmlEntities(value.replace(/<[^>]*>/g, '')).replace(/\s+/g, ' ').trim();
+    const ogTitle = html.match(/<meta[^>]+property=["']og:title["'][^>]+content=["']([^"']+)["']/i)?.[1];
+    const titleTag = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1];
+    const title = stripTags(ogTitle || titleTag || '');
+    const picked = html.match(/<article[\s\S]*?<\/article>/i)?.[0]
+      || html.match(/<main[\s\S]*?<\/main>/i)?.[0]
+      || html.match(/<body[\s\S]*?<\/body>/i)?.[0]
+      || html;
+    const cleaned = picked
+      .replace(/<script[\s\S]*?<\/script>/gi, '')
+      .replace(/<style[\s\S]*?<\/style>/gi, '')
+      .replace(/<noscript[\s\S]*?<\/noscript>/gi, '');
+    return NextResponse.json({ data: { title, html: cleaned } });
+  } catch (error) {
+    return NextResponse.json({ error: { code: 'IMPORT_FETCH_FAILED', message: error instanceof Error ? error.message : '抓取文章失败。' } }, { status: 502 });
+  }
+};
+
+const handleLocalImportWord = async (request: NextRequest) => {
+  if (request.method !== 'POST') return NextResponse.json({ error: { code: 'METHOD_NOT_ALLOWED', message: '请使用 POST 上传 Word 文件。' } }, { status: 405 });
+  const formData = await request.formData().catch(() => null);
+  const file = formData?.get('file');
+  if (!(file instanceof File) || !file.size) {
+    return NextResponse.json({ error: { code: 'BAD_REQUEST', message: '请选择需要导入的 .docx 文件。' } }, { status: 400 });
+  }
+  if (!/\.docx$/i.test(file.name)) {
+    return NextResponse.json({ error: { code: 'BAD_REQUEST', message: '仅支持 .docx 格式，.doc 请另存为 .docx 后再导入。' } }, { status: 400 });
+  }
+  try {
+    const mammoth = await import('mammoth');
+    let imageIndex = 0;
+    const result = await mammoth.convertToHtml({ buffer: Buffer.from(await file.arrayBuffer()) }, {
+      convertImage: mammoth.images.imgElement(async (image: { read: () => Promise<Buffer>; contentType?: string }) => {
+        const bytes = await image.read();
+        const contentType = image.contentType || 'image/png';
+        const ext = contentType.includes('jpeg') ? 'jpg' : contentType.includes('gif') ? 'gif' : contentType.includes('webp') ? 'webp' : 'png';
+        imageIndex += 1;
+        const fileLike = {
+          name: `word-image-${Date.now()}-${imageIndex}.${ext}`,
+          size: bytes.length,
+          type: contentType,
+          arrayBuffer: async () => bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength),
+        };
+        const uploaded = await apiStoreUpload(fileLike) as { data?: { id?: string } };
+        const id = uploaded?.data?.id;
+        if (!id) throw new Error('Word 内图片上传失败。');
+        return { src: `/admin-api/assets/${encodeURIComponent(id)}` };
+      }),
+    });
+    return NextResponse.json({ data: { html: result.value || '', images: imageIndex } });
+  } catch (error) {
+    return NextResponse.json({ error: { code: 'IMPORT_WORD_FAILED', message: error instanceof Error ? error.message : 'Word 解析失败。' } }, { status: 500 });
+  }
+};
+
 const getLocalAdminHandler = async (request: NextRequest, context: RouteContext) => {
   const { path = [] } = await context.params;
   const route = path.join('/');
@@ -3434,6 +3515,8 @@ const getLocalAdminHandler = async (request: NextRequest, context: RouteContext)
     if (path[0] === 'article-ownership') return await handleLocalArticleOwnership(request, path);
     if (path[0] === 'article-meta') return await handleLocalArticleMetaRoute(request, path);
     if (route === 'articles/export') return await handleLocalArticleExport(request);
+    if (route === 'articles/import-url' && request.method === 'POST') return await handleLocalImportExtract(request);
+    if (route === 'articles/import-word' && request.method === 'POST') return await handleLocalImportWord(request);
     if (route === 'articles' && (request.method === 'GET' || request.method === 'POST')) return await handleLocalArticleList(request);
     if (path[0] === 'articles') return await handleLocalArticleRoute(request, path);
     if (path[0] === 'topics') {

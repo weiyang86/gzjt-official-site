@@ -4,10 +4,10 @@ import { useEffect, useRef, useState } from 'react';
 import type { HomepageSectionId } from '@/lib/cms/homepage-layout';
 
 const photographs: Record<HomepageSectionId, string> = {
-  news: '/img/雅砻江大桥.jpg',
-  culture: '/img/国道317线（川藏公路北线）雀儿山隧道工程.jpg',
-  business: '/img/雅砻江大桥.jpg',
-  contact: '/img/国道317线（川藏公路北线）雀儿山隧道工程.jpg',
+  news: '/img/banner-06.jpg',
+  culture: '/img/banner-10.jpg',
+  business: '/img/banner-08.jpg',
+  contact: '/img/banner-05.jpg',
 };
 
 /** 装饰图不承载正文；后台背景优先，失败后仅在当前浏览器回退到本站工程照片。 */

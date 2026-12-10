@@ -4,7 +4,7 @@ import { Drawer, Footer, Header, NewsAssets } from '../news/components';
 
 export const dynamic = 'force-dynamic';
 
-const fallbackHeroImage = '/img/雅砻江大桥.jpg';
+const fallbackHeroImage = '/img/banner-10.jpg';
 
 const categoryOptions: Array<{ value: RecruitmentCategory; label: string }> = [
   { value: 'social', label: '社会招聘' },

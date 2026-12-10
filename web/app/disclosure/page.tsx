@@ -142,7 +142,7 @@ export default async function DisclosurePage({ searchParams }: DisclosurePagePro
 
       <main className="page" aria-label="主要内容" data-news-page data-disclosure-page>
         <section className="hero">
-          <div className="hero-bg"><img alt="" src="/img/雅砻江大桥.jpg" /></div>
+          <div className="hero-bg"><img alt="" src="/img/banner-03.jpg" /></div>
           <div className="hero-grid" aria-hidden="true" />
           <div className="hero-noise" aria-hidden="true" />
           <div className="content hero-inner">
