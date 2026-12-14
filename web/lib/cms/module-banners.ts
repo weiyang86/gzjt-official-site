@@ -1,3 +1,6 @@
+/** 党建群团板块统一主视觉底图，板块下全部栏目页共用。 */
+export const partyMassesBanner = '/img/party-masses-banner.jpg';
+
 /** 各栏目/模块页 banner 配图：优先保证主要栏目互不重复，公司及部门栏目按业务语义选用。 */
 const channelBanners: Record<string, string> = {
   // 新闻中心
@@ -24,15 +27,16 @@ const channelBanners: Record<string, string> = {
   'sector-concession-services': '/img/module-23.jpg',
   'sector-emerging-industries': '/img/module-21.jpg',
 
-  // 党建群团
-  'party-grassroots-building': '/img/module-31.jpg',
-  'party-themed-education': '/img/module-32.jpg',
-  'party-20th-congress-study': '/img/module-20.jpg',
-  'party-special-study': '/img/module-41.jpg',
-  'party-union-work': '/img/legacy-01.jpg',
-  'party-youth-work': '/img/legacy-02.jpg',
-  'party-united-front-work': '/img/legacy-03.jpg',
-  'party-congress-focus': '/img/legacy-04.jpg',
+  // 党建群团：板块首页与全部子栏目统一使用同一张底图
+  'party-mass': partyMassesBanner,
+  'party-grassroots-building': partyMassesBanner,
+  'party-themed-education': partyMassesBanner,
+  'party-20th-congress-study': partyMassesBanner,
+  'party-special-study': partyMassesBanner,
+  'party-union-work': partyMassesBanner,
+  'party-youth-work': partyMassesBanner,
+  'party-united-front-work': partyMassesBanner,
+  'party-congress-focus': partyMassesBanner,
 
   // 廉洁建投
   'clean-discipline-work': '/img/module-39.jpg',

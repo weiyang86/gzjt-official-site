@@ -48,6 +48,21 @@ const trainingResourceModule: PageModule = {
   status: 'enabled',
   sort: 505,
 };
+/** 党建群团板块主视觉：板块首页与全部子栏目共用同一张 banner 底图，图片存在 page_contents.cover。 */
+const partyMassesBannerModuleCode = 'party-masses-banner';
+const partyMassesBannerModule: PageModule = {
+  id: partyMassesBannerModuleCode,
+  parent_title: '党建群团',
+  parent_code: 'party-mass',
+  module_title: '板块主视觉',
+  module_code: partyMassesBannerModuleCode,
+  route_path: '/news?channel=party-mass',
+  content_type: 'banner_image',
+  admin_enabled: true,
+  dev_status: 'enabled',
+  status: 'enabled',
+  sort: 506,
+};
 const businessInnovationModuleCode = 'business-innovation';
 const businessInnovationModule: PageModule = {
   id: businessInnovationModuleCode,
@@ -301,12 +316,25 @@ const moduleConfig = (module: PageModule) => {
     summaryLabel: '摘要',
     contentLabel: '正文 / 说明',
     submitText: '保存内容',
+    showTitle: true,
     showSubtitle: true,
     showSummary: true,
     showCover: true,
+    showContent: true,
     bodyRows: 10,
     introText: '',
   };
+  if (module.module_code === partyMassesBannerModuleCode) {
+    return {
+      ...base,
+      introText: '党建群团板块首页与全部子栏目（基层党建、主题教育、聚焦党代会、工会工作等）共用的 banner 底图，只维护图片即可。上传后保存，并把发布状态设为“已发布”，前台立即生效；未配置时使用站点内置的党旗底图。',
+      coverLabel: '板块 banner 底图',
+      showTitle: false,
+      showSubtitle: false,
+      showSummary: false,
+      showContent: false,
+    };
+  }
   if (module.module_code === 'group-intro') {
     return {
       ...base,
@@ -523,8 +551,10 @@ function PageContentForm({ module, options = {} }: {
   };
 
   const showCover = config.showCover !== false;
+  const showTitle = config.showTitle !== false;
   const showSubtitle = config.showSubtitle !== false;
   const showSummary = config.showSummary !== false;
+  const showContent = config.showContent !== false;
 
   return (
     <form className="editor-card content-form-card" onSubmit={handleSubmit}>
@@ -538,9 +568,11 @@ function PageContentForm({ module, options = {} }: {
       {config.introText ? <p className="form-help-text">{config.introText}</p> : null}
       {message ? <div className={`inline-message ${message.type || ''}`.trim()}>{message.text}</div> : null}
       <div className="editor-grid">
-        <label>{config.titleLabel}
-          <input type="text" required value={form.title || ''} onChange={(event) => setField('title', event.target.value)} />
-        </label>
+        {showTitle ? (
+          <label>{config.titleLabel}
+            <input type="text" required value={form.title || ''} onChange={(event) => setField('title', event.target.value)} />
+          </label>
+        ) : null}
         {showSubtitle ? (
           <label>{config.subtitleLabel}
             <input type="text" value={form.subtitle || ''} onChange={(event) => setField('subtitle', event.target.value)} />
@@ -570,9 +602,11 @@ function PageContentForm({ module, options = {} }: {
             <textarea rows={3} value={form.summary || ''} onChange={(event) => setField('summary', event.target.value)} />
           </label>
         ) : null}
-        <label className="span-2">{config.contentLabel}
-          <textarea className="content-editor" rows={config.bodyRows} value={form.content || ''} onChange={(event) => setField('content', event.target.value)} />
-        </label>
+        {showContent ? (
+          <label className="span-2">{config.contentLabel}
+            <textarea className="content-editor" rows={config.bodyRows} value={form.content || ''} onChange={(event) => setField('content', event.target.value)} />
+          </label>
+        ) : null}
         {moduleCode === 'group-intro' ? (
           <div className="span-2">
             <section className="group-intro-settings">
@@ -1507,6 +1541,7 @@ function ContentModuleEditor({ module }: { module: PageModule | null }) {
     );
   }
 
+  if (module.module_code === partyMassesBannerModuleCode) return <PageContentForm module={module} />;
   if (module.module_code === publicPlatformQrModuleCode) return <PublicPlatformQrManager />;
   if (module.module_code === homepageLayoutModuleCode) return <HomepageLayoutManager />;
   if (module.module_code === contactInfoModuleCode) return <ContactInfoManager />;
@@ -1628,6 +1663,10 @@ export function ContentManagerPage() {
       setSelectedModule(responsibilityArticleModules.find((module) => module.module_code === moduleCode) || null);
       return;
     }
+    if (moduleCode === partyMassesBannerModuleCode) {
+      setSelectedModule(partyMassesBannerModule);
+      return;
+    }
     if ([publicPlatformQrModuleCode, homepageLayoutModuleCode, contactInfoModuleCode, trainingResourceModuleCode, businessInnovationModuleCode].includes(moduleCode)) {
       const module = moduleCode === homepageLayoutModuleCode
         ? homepageLayoutModule
@@ -1658,7 +1697,7 @@ export function ContentManagerPage() {
         if (!isMounted) return;
         const rows = withModuleTitleOverrides(withResponsibilityArticleModules(withCorporateCultureModule(withHonorsModule(hideLegacyContactModules((result.data || []) as PageModuleGroup[])))));
         const nextRows = rows.map((group) => ({ ...group, children: [...(group.children || group.modules || [])] }));
-        [trainingResourceModule, businessInnovationModule].forEach((module) => {
+        [trainingResourceModule, businessInnovationModule, partyMassesBannerModule].forEach((module) => {
           const groupIndex = nextRows.findIndex((group) => group.parent_code === module.parent_code);
           if (groupIndex >= 0) {
             const group = nextRows[groupIndex];

@@ -392,3 +392,15 @@ body.is-leaving .page-shell{
 .card:hover{transform:translateY(-6px)}
 .card img{transition:transform .3s ease}
 .card:hover img{transform:scale(1.05)}
+
+/* 党建群团板块主视觉：减弱默认深色蒙版，让党旗红色更亮，同时保留左侧文字所需的暗角 */
+main.page .hero--party .hero-bg::after{
+  background:
+    linear-gradient(90deg,#051426b3 0%,#05142666 45%,#05142626 100%),
+    linear-gradient(0deg,#05142673 0%,#05142600 58%);
+}
+html[data-viewport="mobile"] main.page .hero--party .hero-bg::after{
+  background:
+    linear-gradient(180deg,#05142659 0%,#05142673 42%,#051426bf 100%),
+    linear-gradient(90deg,#0514268c 0%,#05142640 82%);
+}
