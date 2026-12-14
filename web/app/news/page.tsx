@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { fallbackNewsChannels, getFallbackNewsPayload } from '@/lib/cms/fallback-news';
-import { getPublicArticles, getPublicChannels, isNewsChannel } from '@/lib/cms';
-import { getChannelBanner } from '@/lib/cms/module-banners';
+import { getPartyMassesBannerCover, getPublicArticles, getPublicChannels, isNewsChannel } from '@/lib/cms';
+import { getChannelBanner, partyMassesBanner } from '@/lib/cms/module-banners';
 import { buildSeoMetadata } from '@/lib/cms/seo';
 import { Drawer, Footer, Header, NewsAssets } from './components';
 import { getAllArticleStats, withArticleStatBase } from '@/lib/article-stats/store';
@@ -228,6 +228,9 @@ export default async function NewsPage({ searchParams }: NewsPageProps) {
     'social-responsibility': 'responsibility',
   };
   const activeNav = sectionRoot ? activeNavByRootSlug[sectionRoot.slug] : undefined;
+  const isPartySection = sectionRoot?.slug === 'party-mass';
+  // 党建群团底图由后台「页面内容管理 → 党建群团 → 板块主视觉」维护，未配置时回退到内置底图。
+  const partyBanner = isPartySection ? (await getPartyMassesBannerCover()) || partyMassesBanner : '';
   const activeChannelName = filterRows
     .flatMap((row) => row.channels)
     .find(({ item }) => item.slug === activeChannel)?.item.name || sectionRoot?.name || '新闻中心';
@@ -253,9 +256,9 @@ export default async function NewsPage({ searchParams }: NewsPageProps) {
       </div>
 
       <main className="page" aria-label="主要内容" data-news-page>
-        <section className="hero">
+        <section className={isPartySection ? 'hero hero--party' : 'hero'}>
           <div className="hero-bg">
-            <img alt="" src={getChannelBanner(activeChannel)} />
+            <img alt="" src={partyBanner || getChannelBanner(activeChannel)} />
           </div>
           <div className="hero-grid" aria-hidden="true" />
           <div className="hero-noise" aria-hidden="true" />

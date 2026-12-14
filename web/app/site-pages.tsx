@@ -169,7 +169,7 @@ async function loadCompany(slug: string) {
   }
 }
 
-export function Hero({ title, kicker, subtitle, cover, ctaHref = '#content', ctaLabel = '查看内容', stats = defaultHeroStats }: {
+export function Hero({ title, kicker, subtitle, cover, ctaHref = '#content', ctaLabel = '查看内容', stats = defaultHeroStats, className }: {
   title: string;
   kicker: string;
   subtitle: string;
@@ -177,9 +177,10 @@ export function Hero({ title, kicker, subtitle, cover, ctaHref = '#content', cta
   ctaHref?: string;
   ctaLabel?: string;
   stats?: HeroStat[];
+  className?: string;
 }) {
   return (
-    <section className="hero">
+    <section className={className ? `hero ${className}` : 'hero'}>
       <div className="hero-bg"><img alt="" src={cover || fallbackCover} /></div>
       <div className="hero-grid" aria-hidden="true" />
       <div className="hero-noise" aria-hidden="true" />
@@ -997,12 +998,13 @@ export async function AboutSectionPage({ section }: { section: AboutSection }) {
 }
 
 /** 由 page_contents 单页模块驱动的独立内容页，例如发展战略、党建引领。 */
-export async function ModuleSinglePage({ moduleCode, fallbackTitle, kicker, active, parent }: {
+export async function ModuleSinglePage({ moduleCode, fallbackTitle, kicker, active, parent, cover }: {
   moduleCode: string;
   fallbackTitle: string;
   kicker: string;
   active: ActiveKey;
   parent: { title: string; href: string };
+  cover?: string;
 }) {
   const content = await getPublicPageModule(moduleCode).catch(() => null);
   const title = content?.title || fallbackTitle;
@@ -1014,7 +1016,8 @@ export async function ModuleSinglePage({ moduleCode, fallbackTitle, kicker, acti
           title={title}
           kicker={kicker}
           subtitle={content?.subtitle || content?.summary || ''}
-          cover={content?.cover}
+          cover={cover || content?.cover}
+          className={active === 'partyMasses' ? 'hero--party' : undefined}
           ctaHref="#module-content"
           ctaLabel="查看内容"
         />

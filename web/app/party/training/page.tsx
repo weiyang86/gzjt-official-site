@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import { Drawer, Footer, Header, NewsAssets } from '../../news/components';
-import { getPublicTrainingResources } from '@/lib/cms';
+import { Hero } from '@/app/site-pages';
+import { getPartyMassesBannerCover, getPublicTrainingResources } from '@/lib/cms';
+import { partyMassesBanner } from '@/lib/cms/module-banners';
 import type { TrainingResource } from '@/types/cms';
 
 export const dynamic = 'force-dynamic';
@@ -120,6 +122,8 @@ export default async function TrainingResourcesPage() {
   const articles = resources.filter((item) => item.kind === 'article');
   const attachments = resources.filter((item) => item.kind === 'attachment');
   const links = resources.filter((item) => item.kind === 'link');
+  // 板块底图由后台「页面内容管理 → 党建群团 → 板块主视觉」维护，未配置时用内置底图。
+  const cover = (await getPartyMassesBannerCover()) || partyMassesBanner;
 
   return (
     <>
@@ -136,7 +140,16 @@ export default async function TrainingResourcesPage() {
             </div>
           </div>
         </div>
-        <section className="section" aria-label="培训资源栏目">
+        <Hero
+          title="培训资源"
+          kicker="TRAINING RESOURCES"
+          subtitle="服务干部职工能力提升和日常学习，提供培训文章、学习资料与外部学习入口。"
+          cover={cover}
+          ctaHref="#training-resources"
+          ctaLabel="浏览资源"
+          className="hero--party"
+        />
+        <section className="section" id="training-resources" aria-label="培训资源栏目">
           <div className="content">
             <div className="section-head reveal is-visible">
               <div>

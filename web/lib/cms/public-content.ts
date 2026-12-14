@@ -117,6 +117,15 @@ export async function getPublicPageModule(moduleCode: string) {
   };
 }
 
+/** 党建群团板块主视觉：后台「页面内容管理 → 党建群团 → 板块主视觉」维护的 banner 底图。 */
+export const partyMassesBannerModuleCode = 'party-masses-banner';
+
+/** 读取党建群团板块底图；未配置或接口异常时返回空串，由调用方回退到站点内置底图。 */
+export async function getPartyMassesBannerCover() {
+  const content = await getPublicPageModule(partyMassesBannerModuleCode).catch(() => null);
+  return content?.cover || '';
+}
+
 export async function getPublicPageModuleItems(moduleCode: string, itemType: string) {
   const response = await cmsPublicFetch<DirectusListResponse<Record<string, unknown>>>(buildDirectusPath('/items/page_content_items', {
     'filter[module_code][_eq]': moduleCode,
