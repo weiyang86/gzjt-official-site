@@ -51,7 +51,7 @@
       const channelName = String(article.mainChannel?.name || '').trim()
       const publishDate = String(article.publishDate || '').trim()
       return {
-        image: String(article.cover || '').trim() || '/img/index_bg.png',
+        image: String(article.cover || '').trim() || '/img/index_bg.jpg',
         title: String(article.title || '最新文章').trim(),
         subtitle: String(article.subtitle || '').trim()
           || String(article.summary || '').trim()
