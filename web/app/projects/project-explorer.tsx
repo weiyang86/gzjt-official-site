@@ -156,7 +156,7 @@ export function ProjectExplorer({ projects }: { projects: Project[] }) {
                   <div style={{ height: 180, position: 'relative', overflow: 'hidden' }}>
                     {project.image ? (
                       <>
-                        <img src={project.image} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                        <img src={project.image} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} loading="lazy" decoding="async" />
                         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg,rgba(11,18,32,.06),rgba(11,18,32,.56))' }} />
                       </>
                     ) : <div className="project-image-placeholder"><span>配图待补充</span></div>}

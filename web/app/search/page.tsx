@@ -190,7 +190,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
                   <div className="news-list">
                     {payload.items.map((item) => (
                       <a className="news-item reveal is-visible" href={item.url} key={`${item.type}-${item.id}`}>
-                        <span className="thumb"><img src={item.cover || '/img/雅砻江大桥.jpg'} alt="" /></span>
+                        <span className="thumb"><img src={item.cover || '/img/雅砻江大桥.jpg'} alt="" loading="lazy" decoding="async" /></span>
                         <span className="news-content">
                           <b className="news-title">{highlight(item.title, payload.keyword)}</b>
                           <span className="news-desc">{highlight(item.summary || '查看详情。', payload.keyword)}</span>

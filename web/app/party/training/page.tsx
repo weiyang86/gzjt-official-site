@@ -29,7 +29,7 @@ function ArticleCards({ items }: { items: TrainingResource[] }) {
     <div className="grid">
       {items.map((item) => (
         <a className="card reveal is-visible" href={`/party/training/${encodeURIComponent(item.id)}`} key={item.id} style={resourceCardStyle}>
-          {item.image ? <div style={{ height: 180, overflow: 'hidden' }}><img src={item.image} alt={item.title} /></div> : null}
+          {item.image ? <div style={{ height: 180, overflow: 'hidden' }}><img src={item.image} alt={item.title} loading="lazy" decoding="async" /></div> : null}
           <div className="card-pad">
             <div className="pill">培训文章</div>
             <div style={resourceTitleStyle}>{item.title}</div>

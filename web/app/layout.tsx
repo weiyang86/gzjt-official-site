@@ -30,9 +30,20 @@ export default function RootLayout({
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        {/*
+          Google 字体在境内网络经常不可达，直接 rel="stylesheet" 会阻塞首屏渲染十余秒。
+          这里改为 media="print" 异步加载，加载成功后由下方脚本切回 all；失败时保持系统字体兜底。
+        */}
         <link
+          id="site-noto-fonts"
           href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap"
           rel="stylesheet"
+          media="print"
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var l=document.getElementById('site-noto-fonts');if(!l)return;var on=function(){l.media='all'};l.addEventListener('load',on);l.addEventListener('error',on);})();`,
+          }}
         />
       </head>
       <body>

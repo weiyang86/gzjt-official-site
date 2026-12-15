@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 const legacyHomePath = path.join(process.cwd(), 'public', 'legacy-static', 'index.html');
-const homeHeroImagePath = path.join(process.cwd(), 'public', 'img', 'index_bg.png');
+const homeHeroImagePath = path.join(process.cwd(), 'public', 'img', 'index_bg.jpg');
 
 const getFileVersion = (filePath: string) => {
   try {
@@ -27,7 +27,7 @@ const withStaticAssetVersions = (styles: string) => {
   const heroImageVersion = getFileVersion(homeHeroImagePath);
   if (!heroImageVersion) return styles;
 
-  return styles.replaceAll('/img/index_bg.png', `/img/index_bg.png?v=${heroImageVersion}`);
+  return styles.replaceAll('/img/index_bg.png', `/img/index_bg.jpg?v=${heroImageVersion}`);
 };
 
 const escapeHtml = (value: string) => value

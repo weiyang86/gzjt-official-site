@@ -134,7 +134,7 @@ function ActivityCard({ item }: { item: ResponsibilityItem }) {
   const linkHref = safeLinkHref(item.linkUrl);
   return (
     <article className="card reveal is-visible" style={{ gridColumn: 'span 4' }}>
-      {item.image ? <div style={{ height: 180, overflow: 'hidden' }}><img src={item.image} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /></div> : null}
+      {item.image ? <div style={{ height: 180, overflow: 'hidden' }}><img src={item.image} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} loading="lazy" decoding="async" /></div> : null}
       <div className="card-pad">
         <div className="pill">{item.year ? `${meta.label} · ${item.year}` : meta.label}</div>
         <div style={{ marginTop: 12, fontWeight: 950, letterSpacing: '.3px', fontSize: 17, lineHeight: 1.4 }}>{item.title}</div>

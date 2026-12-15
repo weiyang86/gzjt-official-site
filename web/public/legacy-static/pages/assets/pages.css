@@ -1647,7 +1647,7 @@
 }
 
 /* ===== 集团领导：红块标题 + 名单列表（参考蜀道集团版式） ===== */
-.leadership-roster-section{position:relative;padding:clamp(64px,9vw,112px) 0 clamp(56px,8vw,96px);background:linear-gradient(180deg,rgba(255,255,255,.93),rgba(255,255,255,.97)),url('/img/index_bg.png') center/cover no-repeat}
+.leadership-roster-section{position:relative;padding:clamp(64px,9vw,112px) 0 clamp(56px,8vw,96px);background:linear-gradient(180deg,rgba(255,255,255,.93),rgba(255,255,255,.97)),url('/img/index_bg.jpg') center/cover no-repeat}
 .leadership-roster{display:grid;grid-template-columns:minmax(200px,280px) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start;max-width:1100px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
 .leadership-roster-head{display:flex;flex-direction:column;gap:12px}
 .leadership-roster-head strong{display:inline-block;width:max-content;padding:12px 22px;background:#b31217;color:#fff;font-family:"Noto Serif SC",serif;font-size:22px;font-weight:700;letter-spacing:.12em}

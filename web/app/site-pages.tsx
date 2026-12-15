@@ -380,7 +380,7 @@ function CompanyCards({ companies }: { companies: Company[] }) {
         <div className="grid">
           {companies.map((company) => (
             <a className="card reveal is-visible" href={`/org/${company.slug}`} key={company.slug} style={{ gridColumn: 'span 4', display: 'block' }}>
-              <div style={{ height: 180, overflow: 'hidden' }}><img src={company.cover || fallbackCover} alt="" /></div>
+              <div style={{ height: 180, overflow: 'hidden' }}><img src={company.cover || fallbackCover} alt="" loading="lazy" decoding="async" /></div>
               <div className="card-pad">
                 <div className="pill">{companyDisplayLabel(company)}</div>
                 <div style={{ marginTop: 12, fontWeight: 950, letterSpacing: '.3px', fontSize: 18 }}>{companyDisplayName(company)}</div>
@@ -440,7 +440,7 @@ function SectorCards({ sectors, activeSlug, basePath }: { sectors: BusinessSecto
         {sectors.length ? <div className="grid">
           {sectors.map((sector, index) => (
             <a className="card sector-card reveal is-visible" href={sectorHref(sector.slug, basePath)} key={sector.slug || index} style={{ display: 'block', outline: sector.slug === activeSlug ? '2px solid rgba(24, 92, 175, .45)' : undefined }}>
-              <div style={{ height: 180, overflow: 'hidden' }}><img src={sector.cover || fallbackCover} alt={sector.name || sector.title || ''} /></div>
+              <div style={{ height: 180, overflow: 'hidden' }}><img src={sector.cover || fallbackCover} alt={sector.name || sector.title || ''} loading="lazy" decoding="async" /></div>
               <div className="card-pad">
                 <div className="pill">产业板块 {String(index + 1).padStart(2, '0')}</div>
                 <div style={{ marginTop: 12, fontWeight: 950, letterSpacing: '.3px', fontSize: 18 }}>{sector.name || sector.title}</div>
@@ -497,7 +497,7 @@ const deriveInnovationCategories = (items: BusinessInnovation[]) => {
 function BusinessInnovationCard({ item, category }: { item: BusinessInnovation; category?: string }) {
   return (
     <a className="card reveal is-visible" href={businessInnovationHref(item, category)} style={{ gridColumn: 'span 4', display: 'block' }}>
-      <div style={{ height: 180, overflow: 'hidden' }}><img src={item.image || fallbackCover} alt={item.title} /></div>
+      <div style={{ height: 180, overflow: 'hidden' }}><img src={item.image || fallbackCover} alt={item.title} loading="lazy" decoding="async" /></div>
       <div className="card-pad">
         <div className="pill">{item.category || '科技创新'}</div>
         <div style={{ marginTop: 12, fontWeight: 950, letterSpacing: '.3px', fontSize: 18 }}>{item.title}</div>
