@@ -16,6 +16,17 @@ const uploadDir = () => process.env.CMS_UPLOAD_DIR || path.resolve(process.cwd()
 const sessions = globalThis.__gzjtApiSessions || new Map();
 globalThis.__gzjtApiSessions = sessions;
 
+// 图片等静态资源每次请求都要按 ID 查 directus_files 元数据，缓存整表结果避免重复全量拉取。
+const filesCacheTtlMs = Number(process.env.CMS_FILES_CACHE_TTL_MS || 60 * 1000);
+let filesCache = { at: 0, rows: null };
+const clearFilesCache = () => { filesCache = { at: 0, rows: null }; };
+const fileRows = async () => {
+  if (filesCache.rows && Date.now() - filesCache.at < filesCacheTtlMs) return filesCache.rows;
+  const rows = (await allRows('directus_files')).map(normalizeRow);
+  filesCache = { at: Date.now(), rows };
+  return rows;
+};
+
 async function call(table, method, data) {
   const response = await fetch(apiUrl(), {
     method: 'POST',
@@ -204,15 +215,18 @@ async function create(table, body) {
   const result = await call(table, 'create', { rows: [{ fields: fieldsOf(body) }], triggerWorkflow: false });
   const id = result.rowIds?.[0];
   if (!id) throw new Error('Data API did not return rowId');
+  if (table === 'directus_files') clearFilesCache();
   return item(table, id);
 }
 async function update(table, id, body) {
   const result = await call(table, 'update', { rowIds: [id], fields: fieldsOf(body), triggerWorkflow: false });
   if (result.failedRowIds?.length || !(result.succeededRowIds || result.successfulRowIds || []).includes(id)) throw new Error('Data API update failed');
+  if (table === 'directus_files') clearFilesCache();
   return item(table, id);
 }
 async function remove(table, id) {
   await call(table, 'delete', { rowIds: [id], triggerWorkflow: false });
+  if (table === 'directus_files') clearFilesCache();
   return { data: null };
 }
 
@@ -312,14 +326,14 @@ function findAssetMetadata(files, assetId) {
 
 async function asset(id) {
   const assetId = String(id || '').trim();
-  const files = (await allRows('directus_files')).map(normalizeRow);
+  const files = await fileRows();
   const metadata = findAssetMetadata(files, assetId);
   if (!metadata) throw Object.assign(new Error('Asset not found'), { status: 404 });
   const filename = path.basename(metadata.filename_disk || '');
   if (!filename || filename !== metadata.filename_disk) throw Object.assign(new Error('Invalid asset filename'), { status: 400 });
   try {
     const bytes = await fs.readFile(path.join(uploadDir(), filename));
-    return new Response(bytes, { headers: { 'content-type': metadata.type || 'application/octet-stream', 'content-length': String(bytes.length), 'cache-control': 'public, max-age=3600' } });
+    return new Response(bytes, { headers: { 'content-type': metadata.type || 'application/octet-stream', 'content-length': String(bytes.length), 'cache-control': 'public, max-age=604800' } });
   } catch (error) {
     if (error && error.code === 'ENOENT') throw Object.assign(new Error('Asset file not found'), { status: 404 });
     throw error;
@@ -329,7 +343,7 @@ async function asset(id) {
 async function assetAvailability(ids) {
   const assetIds = Array.from(new Set((ids || []).map(id => String(id || '').trim()).filter(Boolean)));
   if (!assetIds.length) return {};
-  const files = (await allRows('directus_files')).map(normalizeRow);
+  const files = await fileRows();
   const result = {};
   for (const assetId of assetIds) {
     const metadata = findAssetMetadata(files, assetId);
