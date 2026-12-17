@@ -65,7 +65,6 @@ const channelBanners: Record<string, string> = {
   'announcements': '/img/legacy-06.jpg',
   'reli-notice': '/img/legacy-07.jpg',
   'zhaobiao-notice': '/img/legacy-08.jpg',
-  'notice-notice': '/img/module-32.jpg',
 };
 
 /** 公司栏目按公司业务类型配图，避免所有公司页都是同一张路桥图。 */
