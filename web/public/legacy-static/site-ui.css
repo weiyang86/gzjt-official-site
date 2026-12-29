@@ -320,8 +320,8 @@ body:has(.home-experience) .footer .content { position: relative; z-index: 1; }
 .footer-friend-options { position: absolute; left: 0; bottom: calc(100% + 8px); z-index: 6; display: grid; gap: 2px; min-width: 280px; padding: 10px; border: 1px solid var(--ui-line); background: #fff; box-shadow: 0 14px 34px #0b1f3a1f; }
 .footer-friend-options a { padding: 7px 10px; color: var(--ui-text); font-size: 13px; text-decoration: none; }
 .footer-friend-options a:hover { background: var(--ui-soft); color: var(--ui-accent); }
-.footer-qrs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
-.footer-qr-card { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 0; }
+.footer-qrs { display: flex; flex-wrap: wrap; gap: 18px; }
+.footer-qr-card { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 0; flex: 0 0 112px; max-width: 112px; }
 .footer-qr-card img { display: block; width: 100%; max-width: 112px; aspect-ratio: 1; border: 1px solid var(--ui-line); background: #fff; object-fit: cover; }
 .footer-qr-card .footer-qr-placeholder { width: 100%; max-width: 112px; aspect-ratio: 1; border: 1px solid var(--ui-line); }
 .footer-qr-placeholder { display: grid; place-content: center; gap: 4px; padding: 8px; border-style: dashed; background: #fafbfc; color: var(--ui-muted); font-size: 12px; line-height: 1.4; text-align: center; }
