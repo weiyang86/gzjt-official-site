@@ -49,18 +49,21 @@ export function CultureSection({ culture, items }: { culture: PageModuleContent 
             <small>CORPORATE CULTURE</small>
           </div>
           <ul className="culture-rail-list">
-            {items.map((item) => (
-              <li key={item.id}>
-                <button
-                  type="button"
-                  className={item.id === active?.id ? 'is-active' : undefined}
-                  aria-current={item.id === active?.id ? 'true' : undefined}
-                  onClick={() => setActiveId(item.id)}
-                >
-                  {itemLabel(item.title)}
-                </button>
-              </li>
-            ))}
+            {items.map((item) => {
+              const isActive = !isOverview && item.id === active?.id;
+              return (
+                <li key={item.id}>
+                  <button
+                    type="button"
+                    className={isActive ? 'is-active' : undefined}
+                    aria-current={isActive ? 'true' : undefined}
+                    onClick={() => setActiveId(item.id)}
+                  >
+                    {itemLabel(item.title)}
+                  </button>
+                </li>
+              );
+            })}
           </ul>
         </aside>
         <div className="culture-panel">
