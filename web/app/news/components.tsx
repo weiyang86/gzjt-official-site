@@ -269,14 +269,8 @@ export async function Footer() {
   ]);
   const safeName = siteSettings.siteName || '网站';
   const wechatQr = platformQrs.find((qr) => /公众号/.test(qr.title)) || platformQrs[0];
-  const channelsQr = platformQrs.find((qr) => /视频号/.test(qr.title));
-  const douyinQr = platformQrs.find((qr) => /抖音/.test(qr.title));
-  const toutiaoQr = platformQrs.find((qr) => /头条/.test(qr.title));
   const qrSlots = [
     { key: 'wechat', title: '微信公众号', qr: wechatQr },
-    { key: 'channels', title: '微信视频号', qr: channelsQr },
-    { key: 'douyin', title: '抖音号', qr: douyinQr },
-    { key: 'toutiao', title: '今日头条号', qr: toutiaoQr },
   ];
   const mailboxHref = contactInfo.email ? `mailto:${contactInfo.email}` : '/contact-us#message';
 
@@ -293,15 +287,6 @@ export async function Footer() {
                 <span className="footer-mailbox-body">
                   <span className="footer-mailbox-label">董事长信箱</span>
                   <strong>{contactInfo.email || '点击进入在线留言'}</strong>
-                </span>
-              </a>
-              <a className="footer-mailbox" href="/contact-us#message">
-                <span className="footer-mailbox-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><rect x="2.5" y="5" width="19" height="14" /><path d="m3 6 9 7 9-7" /></svg>
-                </span>
-                <span className="footer-mailbox-body">
-                  <span className="footer-mailbox-label">总经理信箱</span>
-                  <strong>点击进入在线留言</strong>
                 </span>
               </a>
             </div>
