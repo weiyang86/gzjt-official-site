@@ -246,3 +246,80 @@ html[data-viewport="mobile"] .home-footer,
 html[data-viewport="mobile"] .home-friend-links {
   padding-bottom: 32px;
 }
+
+/* 企业文化：单列布局收窄到视口内，条目改为自动换行的网格，避免横向溢出与条目被截断 */
+html[data-viewport="mobile"] .about-culture-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  max-width: 100%;
+}
+html[data-viewport="mobile"] .about-culture-layout .culture-rail,
+html[data-viewport="mobile"] .about-culture-layout .culture-panel {
+  min-width: 0;
+  width: auto;
+}
+html[data-viewport="mobile"] .about-culture-layout .culture-rail {
+  border-right: 0;
+  border-bottom: 1px solid #ebeef4;
+}
+html[data-viewport="mobile"] .about-culture-layout .culture-rail-head {
+  padding: 20px 18px 16px;
+}
+html[data-viewport="mobile"] .about-culture-layout .culture-rail-head::after {
+  left: 18px;
+}
+html[data-viewport="mobile"] .about-culture-layout .culture-rail-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  overflow: visible;
+  padding: 0;
+}
+html[data-viewport="mobile"] .about-culture-layout .culture-rail-list li {
+  min-width: 0;
+  border-right: 1px solid #ebeff5;
+  border-bottom: 1px solid #ebeff5;
+}
+html[data-viewport="mobile"] .about-culture-layout .culture-rail-list button {
+  width: 100%;
+  padding: 12px 4px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  font-size: 14px;
+  letter-spacing: 0;
+  line-height: 1.4;
+  text-align: center;
+  white-space: nowrap;
+}
+html[data-viewport="mobile"] .about-culture-layout .culture-rail-list button.is-active {
+  border-bottom-color: #c62828;
+  background: #fdeeee;
+}
+html[data-viewport="mobile"] .about-culture-layout .culture-panel {
+  padding: 22px 18px 28px;
+  min-height: 0;
+  justify-content: flex-start;
+}
+html[data-viewport="mobile"] .about-culture-layout .culture-article h3 {
+  margin-bottom: 14px;
+  font-size: 18px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  text-wrap: balance;
+}
+html[data-viewport="mobile"] .about-culture-layout .culture-article .culture-copy {
+  font-size: 15px;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+html[data-viewport="mobile"] .about-culture-layout .culture-figure {
+  margin-bottom: 16px;
+}
+html[data-viewport="mobile"] .about-culture-layout .culture-figure img {
+  max-width: 100%;
+  max-height: none;
+  height: auto;
+  object-fit: contain;
+}
